@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign CloudApp Cortes — desenho e corte em plotter</title>
+<meta name="description" content="Programa para Windows que desenha, prepara e manda o corte para a plotter: força e lâmina por material, presets, vinco, marcas e atualização automática.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://cloudgraficaweb.github.io/signcloudappcortes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sign CloudApp Cortes — desenho e corte em plotter">
+<meta property="og:description" content="Desenhe, ajuste a força e corte. Para Windows, com atualização automática.">
+<meta property="og:url" content="https://cloudgraficaweb.github.io/signcloudappcortes/">
+<meta property="og:image" content="https://cloudgraficaweb.github.io/signcloudappcortes/assets/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.png">
+<style>
+:root{--noite:#0b1f3a;--noite2:#12305a;--azul:#1d6fd8;--ciano:#17b8c9;--papel:#f6f9fc;--branco:#fff;--linha:#d8e2ee;--texto:#14243a;--cinza:#54657c;--corte:#ff7a1a;
+--f:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--t:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:17px/1.6 var(--f);color:var(--texto);background:var(--papel);overflow-x:hidden}
+a{color:inherit}img,svg{display:block;max-width:100%}img{height:auto}
+.w{width:min(1120px,calc(100% - 40px));margin:auto}
+h1,h2,h3{font-family:var(--t);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}
+.sub{color:var(--cinza);max-width:60ch;margin-top:12px}
+section{padding:88px 0}
+header{position:sticky;top:0;z-index:9;background:rgba(11,31,58,.94);backdrop-filter:blur(10px);color:#fff}
+header .w{display:flex;align-items:center;gap:26px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;margin-right:auto}
+.marca img{width:34px;height:34px;border-radius:8px}
+nav a{text-decoration:none;color:#c5d6ee;font-size:15px;margin-left:22px}nav a:hover{color:#fff}
+.b{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+.b:hover{transform:translateY(-2px)}.b:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--corte);outline-offset:3px}
+.b.p{background:var(--corte);color:#2a1200}.b.p:hover{background:#ff8f3f}
+.b.s{border-color:rgba(255,255,255,.35);color:#fff}.b svg{width:20px;height:20px}
+.hero{background:radial-gradient(900px 500px at 80% 10%,#1a4c8c 0,transparent 70%),var(--noite);color:#fff;padding:84px 0 150px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{font-size:clamp(38px,5.6vw,66px);font-weight:800}
+.hero p{color:#c5d6ee;font-size:19px;margin:20px 0 30px;max-width:46ch}
+.acoes{display:flex;gap:14px;flex-wrap:wrap}
+.meta{margin-top:16px;font-size:14.5px;color:#93acd0;min-height:22px}
+.mesa{background:#f2f6fb;border-radius:18px;padding:18px;box-shadow:0 30px 70px -25px #000}
+.faca{offset-path:path("M120 70 C120 40 150 24 182 34 C198 4 262 4 276 44 C322 40 344 92 312 124 C330 168 280 206 240 188 C216 218 152 212 140 178 C88 186 62 120 98 96 C100 86 108 76 120 70 Z");offset-rotate:0deg;animation:anda 7s linear infinite}
+.risco{stroke-dasharray:1;stroke-dashoffset:1;animation:corta 7s linear infinite}
+@keyframes anda{0%{offset-distance:0%}86%,100%{offset-distance:100%}}
+@keyframes corta{0%{stroke-dashoffset:1}86%,100%{stroke-dashoffset:0}}
+.tela{margin-top:-104px;padding-top:0;padding-bottom:40px}
+.tela img{width:100%;border-radius:12px;box-shadow:0 30px 80px -30px rgba(11,31,58,.6);border:1px solid #0b1f3a}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.c{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:24px}
+.c svg{width:38px;height:38px;color:var(--azul);margin-bottom:14px}.c h3{font-size:19px;margin-bottom:6px}.c p{color:var(--cinza);font-size:16px}
+.forca{background:var(--branco);border-block:1px solid var(--linha)}
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.d2 img{margin:auto;border-radius:14px;box-shadow:0 20px 60px -28px rgba(11,31,58,.55);border:1px solid var(--linha)}
+ul.k{list-style:none;padding:0;margin-top:24px;display:grid;gap:12px}ul.k li{padding-left:30px;position:relative;color:var(--cinza)}ul.k b{color:var(--texto)}
+ul.k li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:7px;border:solid var(--corte);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.rol{overflow-x:auto;margin-top:34px;border:1px solid var(--linha);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--linha)}tr:last-child td{border:0}th{font-size:14px;color:var(--cinza)}
+.e{font-size:14px;font-weight:700;padding:4px 11px;border-radius:99px;white-space:nowrap}.ok{background:#d8f4e2;color:#0c6b37}.t{background:#fff0d6;color:#865100}
+ol.p{counter-reset:n;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+ol.p li{counter-increment:n;border-top:2px dashed var(--azul);padding-top:18px}ol.p li::before{content:counter(n);font:800 34px var(--t);color:var(--azul)}ol.p p{color:var(--cinza);font-size:16px}
+details{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px 20px;margin-top:10px}summary{cursor:pointer;font-weight:650}details p{color:var(--cinza);margin-top:8px}
+.fim{background:var(--noite);color:#fff;text-align:center}.fim .sub{color:#c5d6ee;margin:12px auto 30px}.fim .acoes{justify-content:center}.fim img{width:96px;border-radius:20px;margin:0 auto 22px}
+footer{background:#081729;color:#93acd0;padding:30px 0;font-size:14.5px;text-align:center}
+@media(max-width:860px){.hero .w,.d2,.g3,ol.p{grid-template-columns:1fr}nav{display:none}section{padding:64px 0}.hero{padding:56px 0 130px}.b{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.risco{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="#topo"><img src="assets/icone.png" alt="">Sign CloudApp Cortes</a>
+<nav><a href="#recursos">Recursos</a><a href="#forca">Força e lâmina</a><a href="#maquinas">Máquinas</a><a href="#instalar">Instalar</a></nav>
+</div></header>
+<main id="topo">
+<div class="hero"><div class="w">
+<div>
+<h1>Desenhe. Ajuste a força. Corte.</h1>
+<p>O programa para Windows que leva a sua arte até a plotter: vinil, adesivo, papel e vinco, com a força certa para cada material.</p>
+<div class="acoes">
+<a class="b p" data-baixar href="https://github.com/cloudgraficaweb/signcloudappcortes/releases/latest/download/Sign-CloudApp-Cortes.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Baixar para Windows</a>
+<a class="b s" href="#recursos">Ver o que ele faz</a>
+</div>
+<p class="meta" id="versao">Windows 10 e 11, 64 bits. Sem instalador.</p>
+</div>
+<div class="mesa"><svg viewBox="0 0 400 240" role="img" aria-label="Lâmina cortando o contorno de um adesivo">
+<rect width="400" height="240" rx="10" fill="#fff"/>
+<g stroke="#e6edf5"><path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M50 0V240M100 0V240M150 0V240M200 0V240M250 0V240M300 0V240M350 0V240"/></g>
+<path d="M132 82C134 58 160 46 184 56C200 24 250 26 264 60C300 58 318 94 294 118C308 156 272 184 238 170C216 196 162 192 152 164C108 168 88 122 116 104C114 96 122 86 132 82Z" fill="#17b8c9"/>
+<path d="M150 98C154 80 172 74 190 82C204 58 238 62 248 84C274 84 284 108 266 124C274 148 250 164 228 154C212 170 176 168 168 148C138 150 126 124 144 112Z" fill="#1d6fd8"/>
+<text x="206" y="130" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="800" font-size="30" fill="#fff">CORTE</text>
+<path d="M120 70 C120 40 150 24 182 34 C198 4 262 4 276 44 C322 40 344 92 312 124 C330 168 280 206 240 188 C216 218 152 212 140 178 C88 186 62 120 98 96 C100 86 108 76 120 70 Z" fill="none" stroke="#c9d5e4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path class="risco" pathLength="1" d="M120 70 C120 40 150 24 182 34 C198 4 262 4 276 44 C322 40 344 92 312 124 C330 168 280 206 240 188 C216 218 152 212 140 178 C88 186 62 120 98 96 C100 86 108 76 120 70 Z" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+<g class="faca"><path d="M0 0 7 -14 17 -9Z" fill="#54657c"/><rect x="6" y="-42" width="15" height="32" rx="4" transform="rotate(27 13 -26)" fill="#12305a"/></g>
+</svg></div>
+</div></div>
+<section class="tela"><div class="w"><img src="assets/editor.png" width="1920" height="1020" alt="Tela inicial do Sign CloudApp Cortes, com modelos prontos para cortar"></div></section>
+
+<section id="recursos"><div class="w">
+<h2>Do desenho à lâmina, sem trocar de programa</h2>
+<p class="sub">O editor e a janela de corte trabalham juntos.</p>
+<div class="g3">
+<div class="c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 32C10 8 28 34 34 8"/><rect x="2" y="28" width="8" height="8"/><rect x="30" y="4" width="8" height="8"/></svg><h3>Editor vetorial</h3><p>Curvas, texto, formas, efeitos, camadas e modelos prontos. Abre SVG, PDF, EPS e DXF.</p></div>
+<div class="c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="8" y="8" width="24" height="24" rx="6"/><rect x="3" y="3" width="34" height="34" rx="10" stroke-dasharray="4 4"/></svg><h3>Contorno de corte</h3><p>Contorno em volta da arte ou da imagem, caixa de descarte, perfuração e encaixe das peças.</p></div>
+<div class="c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 12V6h6M28 6h6v6M34 28v6h-6M12 34H6v-6"/><path d="M14 20l5 5 8-10"/></svg><h3>Conferir e cortar</h3><p>Prévia, tamanho, força e avisos antes de mandar. Depois, o andamento do envio e o registro.</p></div>
+<div class="c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 4v10M12 14h16v10a8 8 0 0 1-16 0zM20 32v5"/></svg><h3>Acha a máquina</h3><p>Procura no USB, na porta serial, na rede e no Wi-Fi e cadastra sozinho a que reconhecer.</p></div>
+<div class="c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 10h30v24H5zM5 18h30M13 5v9M27 5v9"/></svg><h3>Presets com nome</h3><p>Guarde "Vinil brilho" ou "Caixinha 240 g" e leve seus presets para outro computador.</p></div>
+<div class="c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M34 20a14 14 0 1 1-4-10M30 3v8h-8"/></svg><h3>Atualiza sozinho</h3><p>Ao abrir, baixa a versão nova, instala e volta, sem perder trabalho aberto.</p></div>
+</div></div></section>
+
+<section class="forca" id="forca"><div class="w d2">
+<div><h2>A força certa para cada material</h2>
+<ul class="k">
+<li><b>Lâmina, força, velocidade e passadas</b> num painel só.</li>
+<li><b>Na escala da sua máquina:</b> na Silhouette, os mesmos números que você já usa.</li>
+<li><b>Teste de força:</b> corta quadradinhos do mais leve ao mais forte para você escolher.</li>
+<li><b>Vinco e corte</b> com forças diferentes, por trabalho.</li>
+</ul></div>
+<img src="assets/forca.png" width="470" height="650" alt="Painel de força e lâmina, com material, ferramenta, força, velocidade, passadas e profundidade da lâmina" loading="lazy">
+</div></section>
+
+<section id="maquinas"><div class="w">
+<h2>Máquinas</h2>
+<p class="sub">Dizemos o que já foi confirmado e o que ainda está em teste. Comece sempre com caneta ou sobra de material.</p>
+<div class="rol"><table>
+<tr><th>Máquina</th><th>Ligação</th><th>Situação</th></tr>
+<tr><td>Silhouette CAMEO 3</td><td>USB</td><td><span class="e ok">Corte confirmado</span></td></tr>
+<tr><td>Bannercut CamPro e SkyCut</td><td>USB, Wi-Fi, serial</td><td><span class="e t">Recebe o corte, em teste</span></td></tr>
+<tr><td>Outras Silhouette (CAMEO, Portrait, Curio)</td><td>USB</td><td><span class="e t">Experimental</span></td></tr>
+<tr><td>KNK, Liyu, Saga, Foison, Jinka, USCutter e HPGL comum</td><td>Serial, rede, arquivo</td><td><span class="e t">Experimental</span></td></tr>
+</table></div>
+</div></section>
+
+<section class="forca" id="instalar"><div class="w">
+<h2>Como começar</h2>
+<ol class="p">
+<li><h3>Baixe</h3><p>É um arquivo só, sem instalador. Guarde numa pasta sua, como Documentos.</p></li>
+<li><h3>Abra</h3><p>Se o Windows avisar que não conhece o programa, clique em Mais informações e depois em Executar assim mesmo.</p></li>
+<li><h3>Ligue a máquina</h3><p>Abra a janela de corte. A aba Conexão mostra a máquina encontrada.</p></li>
+</ol></div></section>
+
+<section><div class="w">
+<h2>Perguntas</h2>
+<details><summary>Preciso de conta?</summary><p>O programa usa a mesma conta Premium do CloudApp Vendas e do CloudDraw neste computador.</p></details>
+<details><summary>Como recebo as atualizações?</summary><p>Ao abrir, o programa confere se há versão nova e mostra o download. Se houver trabalho aberto, ela só é instalada quando você fechar.</p></details>
+<details><summary>Minha máquina não apareceu.</summary><p>Na janela de corte, abra Detalhes, preencha a ficha, salve o arquivo e mande para o suporte.</p></details>
+<details><summary>Meus desenhos ficam onde?</summary><p>No seu computador, onde você salvar.</p></details>
+</div></section>
+
+<section class="fim"><div class="w">
+<img src="assets/icone.png" alt="">
+<h2>Pronto para cortar?</h2>
+<p class="sub">Este botão baixa sempre a versão mais nova.</p>
+<div class="acoes"><a class="b p" data-baixar href="https://github.com/cloudgraficaweb/signcloudappcortes/releases/latest/download/Sign-CloudApp-Cortes.exe">Baixar para Windows</a><a class="b s" href="https://chat.whatsapp.com/DNMKYHKGSzm1JxBJLzHGXy" rel="noopener">Grupo de suporte</a></div>
+</div></section>
+</main>
+<footer><div class="w">© Cloud Gráfica. Os nomes das máquinas pertencem aos seus donos e servem só para dizer o que funciona.</div></footer>
+<script>
+fetch("https://api.github.com/repos/cloudgraficaweb/signcloudappcortes/releases/latest").then(r=>r.ok?r.json():null).then(d=>{
+  if(!d)return;const a=(d.assets||[]).find(x=>x.name==="Sign-CloudApp-Cortes.exe");if(!a)return;
+  document.getElementById("versao").textContent="Versão "+d.tag_name.replace(/^v/,"")+" · "+(a.size/1048576).toFixed(1).replace(".",",")+" MB · Windows 10 e 11, 64 bits. Sem instalador.";
+}).catch(()=>{});
+</script>
+</body>
+</html>
