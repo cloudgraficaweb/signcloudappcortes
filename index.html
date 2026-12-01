@@ -85,7 +85,7 @@ footer{background:#081729;color:#93acd0;padding:30px 0;font-size:14.5px;text-ali
 <a class="b p" data-baixar href="https://github.com/cloudgraficaweb/signcloudappcortes/releases/latest/download/Sign-CloudApp-Cortes.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Baixar para Windows</a>
 <a class="b s" href="#recursos">Ver o que ele faz</a>
 </div>
-<p class="meta" id="versao">Windows 10 e 11, 64 bits. Sem instalador.</p>
+<p class="meta">Windows 10 e 11, 64 bits. Sem instalador.</p>
 </div>
 <div class="mesa"><svg viewBox="0 0 400 240" role="img" aria-label="Lâmina cortando o contorno de um adesivo">
 <rect width="400" height="240" rx="10" fill="#fff"/>
@@ -159,11 +159,5 @@ footer{background:#081729;color:#93acd0;padding:30px 0;font-size:14.5px;text-ali
 </div></section>
 </main>
 <footer><div class="w">© Cloud Gráfica. Os nomes das máquinas pertencem aos seus donos e servem só para dizer o que funciona.</div></footer>
-<script>
-fetch("https://api.github.com/repos/cloudgraficaweb/signcloudappcortes/releases/latest").then(r=>r.ok?r.json():null).then(d=>{
-  if(!d)return;const a=(d.assets||[]).find(x=>x.name==="Sign-CloudApp-Cortes.exe");if(!a)return;
-  document.getElementById("versao").textContent="Versão "+d.tag_name.replace(/^v/,"")+" · "+(a.size/1048576).toFixed(1).replace(".",",")+" MB · Windows 10 e 11, 64 bits. Sem instalador.";
-}).catch(()=>{});
-</script>
 </body>
 </html>
